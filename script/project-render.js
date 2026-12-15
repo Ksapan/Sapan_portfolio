@@ -64,8 +64,9 @@
       const stars = r.stars ? `<div class="pd-review-stars" aria-label="${r.stars} ${T('out of 5 stars')}">${star.repeat(r.stars)}</div>` : '';
       const platform = r.platform ? `<span class="pd-review-platform pd-review-platform--${r.platform.toLowerCase()}">${r.platform}</span>` : '';
       const location = r.country ? `<span class="pd-review-location">${r.country}</span>` : '';
+      const role = r.role ? `<div class="pd-review-role">${r.role.replace(/&/g, '&amp;')}</div>` : '';
       const initials = r.initials || (r.author ? r.author.slice(0, 2).toUpperCase() : '?');
-      html += `<div class="pd-review">${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer"><div class="pd-review-avatar">${initials}</div><div class="pd-review-meta"><div class="pd-review-author">${r.author}</div><div class="pd-review-tags">${location}${platform}</div></div></div></div>`;
+      html += `<div class="pd-review">${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer"><div class="pd-review-avatar">${initials}</div><div class="pd-review-meta"><div class="pd-review-author">${r.author}</div>${role}<div class="pd-review-tags">${location}${platform}</div></div></div></div>`;
     }
     return html;
   }

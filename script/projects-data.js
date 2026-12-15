@@ -74,11 +74,12 @@ const PROJECTS = [
       "WCAG 2.0 level A and PageSpeed optimisation"
     ],
     review: {
-      text: "Excellent service, communication and delivery. We would recommend Oleksandr to anyone requiring a website refresh.",
-      author: "ad_aerospace",
-      initials: "AD",
+      text: "Oleksandr delivered a great website refresh with speed and efficiency. His clear communication and proactive approach made collaborating with him very straightforward throughout. We would recommend his services to anyone looking for support with their website.",
+      author: "Mark Isherwood",
+      role: "Sales & Marketing Executive, AD Aerospace",
+      initials: "MI",
       stars: 5,
-      platform: "Fiverr",
+      platform: "LinkedIn",
       country: "United Kingdom"
     },
     liveUrl: "https://ad-aero.com/"
@@ -394,11 +395,12 @@ const PROJECTS = [
       "Phone CTA & LinkedIn integration"
     ],
     review: {
-      text: "Oleksandr truly impressed with an attention to detail and coding expertise that exceeded expectations. His proactive communication and ability to deliver on time made working with him a seamless experience. A fantastic choice in website development!",
-      author: "Igor K.",
+      text: "I had a great experience working with Oleksandr. He was professional, knowledgeable, and attentive to my needs throughout the process. I truly appreciate his hard work and would highly recommend Oleksandr to anyone looking for website design and development services!",
+      author: "Igor Kanda",
+      role: "President, Brains Workgroup, Inc.",
       initials: "IK",
       stars: 5,
-      platform: "Fiverr",
+      platform: "LinkedIn",
       country: "United States"
     },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/HTP.github.io/"

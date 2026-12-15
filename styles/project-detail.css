@@ -378,6 +378,19 @@
   background: rgba(var(--upwork-rgb),.05);
 }
 
+.pd-review-platform--linkedin {
+  color: #5AA9F2;
+  border-color: rgba(90,169,242,.2);
+  background: rgba(90,169,242,.05);
+}
+
+.pd-review-role {
+  margin: .1rem 0 var(--sp-4);
+  font-size: var(--fs-label);
+  line-height: var(--lh-ui);
+  color: var(--m);
+}
+
 .pd-review-platform--direct {
   color: var(--m-70);
   border-color: var(--w-08);
