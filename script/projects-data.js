@@ -75,9 +75,9 @@ const PROJECTS = [
     ],
     review: {
       text: "Oleksandr delivered a great website refresh with speed and efficiency. His clear communication and proactive approach made collaborating with him very straightforward throughout. We would recommend his services to anyone looking for support with their website.",
-      author: "Mark Isherwood",
+      author: "Mark",
       role: "Sales & Marketing Executive, AD Aerospace",
-      initials: "MI",
+      initials: "M",
       stars: 5,
       platform: "LinkedIn",
       country: "United Kingdom"
