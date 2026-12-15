@@ -364,7 +364,7 @@ const PROJECTS = [
       "Responsive layout"
     ],
     review: {
-      text: "Excellent solution for the form validation task — clean, reusable code covering name, email, and international phone validation. Communication was professional, delivery on time, and the result exceeded expectations.",
+      text: "Excellent work!",
       author: "Kaitimbet",
       initials: "KA",
       stars: 5,
