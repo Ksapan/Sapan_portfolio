@@ -2545,6 +2545,31 @@ a.stk-item:hover .stk-item-go svg {
   .rvm-link:focus-visible .rvm-proj-arrow { animation: none; }
 }
 
+.rvm-src {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  font-size: .68rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: #5AA9F2;
+}
+
+.rvm-src::before {
+  content: 'in';
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #0A66C2;
+  color: #fff;
+  font-weight: 700;
+  font-size: .68rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .rvm-link {
   --dx: 1;
   --dy: 0;

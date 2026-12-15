@@ -313,7 +313,8 @@
   "Poland": "Polska",
   "Italy": "Włochy",
   "Kazakhstan": "Kazachstan",
-  "5 out of 5 stars": "5 na 5 gwiazdek"
+  "5 out of 5 stars": "5 na 5 gwiazdek",
+  "LinkedIn recommendation": "Rekomendacja z LinkedIn"
  },
  "js": {
   "Name is required": "Podaj imię",
@@ -354,7 +355,8 @@
   "What do you need built, and by when?": "Co mam zbudować i na kiedy?",
   "What's on your mind?": "O czym chcesz porozmawiać?",
   "Please write a short message": "Napisz krótką wiadomość",
-  "Fiverr review": "Opinia z Fiverr"
+  "Fiverr review": "Opinia z Fiverr",
+  "LinkedIn recommendation": "Rekomendacja z LinkedIn"
  },
  "keep": [
   "oleksandr.vyshnevskyi<wbr>.work@gmail.com",

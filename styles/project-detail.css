@@ -384,6 +384,70 @@
   background: rgba(90,169,242,.05);
 }
 
+.pd-review-avatar--flag {
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  box-shadow: 0 0 0 1px var(--ga-35), 0 0 0 4px rgba(var(--g-rgb), .06);
+}
+
+.pd-review-avatar--flag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.8) brightness(.9);
+}
+
+.pd-review-src {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-bottom: var(--sp-16);
+  font-size: .68rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: #5AA9F2;
+}
+
+.pd-review-src::before {
+  content: 'in';
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #0A66C2;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: .68rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pd-review-sub-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-8);
+}
+
+.pd-review-sub-head .pd-review-sub-label { margin-bottom: 0; }
+
+.pd-review-sub-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--g);
+  opacity: .85;
+}
+
+.pd-review-sub-stars svg {
+  width: 11px;
+  height: 11px;
+}
+
 .pd-review-sub {
   margin-top: var(--sp-24);
   padding-top: var(--sp-24);

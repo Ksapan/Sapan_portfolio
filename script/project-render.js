@@ -61,14 +61,20 @@
     }
     if (p.review) {
       const r = p.review;
-      const stars = r.stars ? `<div class="pd-review-stars" aria-label="${r.stars} ${T('out of 5 stars')}">${star.repeat(r.stars)}</div>` : '';
-      const platform = r.platform ? `<span class="pd-review-platform pd-review-platform--${r.platform.toLowerCase()}">${r.platform}</span>` : '';
+      const li = /linkedin/i.test(r.platform || '');
+      const stars = !li && r.stars ? `<div class="pd-review-stars" aria-label="${r.stars} ${T('out of 5 stars')}">${star.repeat(r.stars)}</div>` : '';
+      const src = li ? `<div class="pd-review-src">${T('LinkedIn recommendation')}</div>` : '';
+      const platform = !li && r.platform ? `<span class="pd-review-platform pd-review-platform--${r.platform.toLowerCase()}">${r.platform}</span>` : '';
       const location = r.country ? `<span class="pd-review-location">${r.country}</span>` : '';
       const role = r.role ? `<div class="pd-review-role">${r.role.replace(/&/g, '&amp;')}</div>` : '';
       const r2 = p.review2;
-      const sub = r2 ? `<div class="pd-review-sub"><span class="pd-review-sub-label">${T(`${r2.platform} review`)}</span><blockquote class="pd-review-sub-quote">"${r2.text}"</blockquote><span class="pd-review-sub-author">— ${r2.author}</span></div>` : '';
+      const sub = r2 ? `<div class="pd-review-sub"><div class="pd-review-sub-head"><span class="pd-review-sub-label">${T(`${r2.platform} review`)}</span><span class="pd-review-sub-stars" aria-label="5 ${T('out of 5 stars')}">${star.repeat(5)}</span></div><blockquote class="pd-review-sub-quote">"${r2.text}"</blockquote><span class="pd-review-sub-author">— ${r2.author}</span></div>` : '';
       const initials = r.initials || (r.author ? r.author.slice(0, 2).toUpperCase() : '?');
-      html += `<div class="pd-review">${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer"><div class="pd-review-avatar">${initials}</div><div class="pd-review-meta"><div class="pd-review-author">${r.author}</div>${role}<div class="pd-review-tags">${location}${platform}</div></div></div>${sub}</div>`;
+      const flags = { 'United Kingdom': 'gb', 'Wielka Brytania': 'gb', 'United States': 'us', 'USA': 'us', 'Stany Zjednoczone': 'us', 'Canada': 'ca', 'Kanada': 'ca', 'Poland': 'pl', 'Polska': 'pl', 'Italy': 'it', 'Włochy': 'it', 'Kazakhstan': 'kz', 'Kazachstan': 'kz' };
+      const fc = flags[r.country];
+      const avatar = fc ? `<div class="pd-review-avatar pd-review-avatar--flag"><img src="/images/flags/${fc}.svg" alt="${r.country}" width="40" height="40" loading="lazy" decoding="async"></div>` : `<div class="pd-review-avatar">${initials}</div>`;
+      const tags = li ? (r.country ? `<div class="pd-review-tags">${location}</div>` : '') : `<div class="pd-review-tags">${location}${platform}</div>`;
+      html += `<div class="pd-review${li ? ' pd-review--li' : ''}">${src}${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer">${avatar}<div class="pd-review-meta"><div class="pd-review-author">${r.author}</div>${role}${tags}</div></div>${sub}</div>`;
     }
     return html;
   }
