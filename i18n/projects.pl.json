@@ -400,5 +400,49 @@
    ],
    "result": "Kompletna, wielostronicowa strona z procesem rezerwacji, opublikowana na Vercel, kod źródłowy na GitHubie."
   }
+ },
+ "iml-technology": {
+  "title": "IML Technology — landing automatyki przemysłowej",
+  "type": "Landing firmowy",
+  "country": "Polska",
+  "client": "MATSIM Sp. z o.o. · automatyka IML dla wtryskarek",
+  "brief": "Landing technologii IML firmy MATSIM — robotów bocznych, które umieszczają etykiety w formie podczas wtrysku. Zaprojektowałem go i zbudowałem w wersji polskiej i angielskiej, wokół kluczowych zalet produktu i bezpośredniego kontaktu z inżynierami firmy.",
+  "deliverables": [
+   "Własny projekt i responsywny layout",
+   "Wersja polska i angielska",
+   "Sekcje technologii: napędy bezpośrednie i modułowa konstrukcja",
+   "Animowane liczniki kluczowych danych",
+   "Animacje pojawiania się przy przewijaniu",
+   "CTA kontaktowe z telefonami inżynierów, mapą i social media"
+  ],
+  "review": {
+   "text": "Everything went very well and smoothly. There is nothing to improve. Well done! I would recommend this guy to anyone.",
+   "author": "MATSIM Sp. z o.o.",
+   "stars": 5,
+   "platform": "Upwork",
+   "country": "Polska"
+  }
+ },
+ "crm-calendar": {
+  "title": "CRM Calendar — landing SaaS z AI",
+  "type": "Landing SaaS",
+  "country": "Włochy",
+  "client": "Startup SaaS · kalendarz marketingowy z AI",
+  "brief": "Landing narzędzia AI, które w kilka minut tworzy kalendarz kampanii e-mail i SMS dla marki. Kolejne zlecenie od tego samego klienta: zaprojektowałem stronę i zbudowałem ją z treściami zastępczymi do uzupełnienia przez klienta.",
+  "deliverables": [
+   "Własny projekt i responsywny layout",
+   "Slider zdjęć w hero (Swiper)",
+   "Animacje tekstu i przewijania z GSAP, ScrollTrigger i SplitType",
+   "Akordeon funkcji",
+   "Sekcja cennika z czterema planami",
+   "Stopka z formularzem newslettera"
+  ],
+  "review": {
+   "text": "Oleksandr is very nice to work with. Everything was done very quickly and the quality was very good.",
+   "author": "Ivan D.",
+   "stars": 5,
+   "platform": "Fiverr",
+   "country": "Włochy"
+  }
  }
 }

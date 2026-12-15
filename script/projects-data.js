@@ -417,6 +417,78 @@ const PROJECTS = [
   },
 
   {
+    id: 22,
+    slug: "iml-technology",
+    title: "IML Technology — Industrial Automation Landing",
+    type: "Corporate Landing Page",
+    stack: ["HTML", "SCSS", "JavaScript", "Gulp"],
+    year: "2023",
+    country: "Poland",
+    client: "MATSIM Sp. z o.o. · IML automation for injection moulding",
+    platform: "Upwork",
+    image: "images/IML.webp",
+    gallery: [
+      { type: "image", src: "images/IML1.webp" },
+      { type: "image", src: "images/IML2.webp" },
+      { type: "image", src: "images/IML3.webp" },
+      { type: "image", src: "images/IML4.webp" },
+    ],
+    brief: "A landing page for MATSIM's IML technology — side-entry robots that place in-mould labels during injection moulding. I designed it and built it in Polish and English, around the product's key selling points and a direct line to the company's engineers.",
+    deliverables: [
+      "Own design and responsive layout",
+      "Polish and English versions",
+      "Technology sections: direct drives and modular construction",
+      "Animated key-figure counters",
+      "Scroll-reveal animations",
+      "Contact CTAs with engineers' phone numbers, map and social links"
+    ],
+    review: {
+      text: "Everything went very well and smoothly. There is nothing to improve. Well done! I would recommend this guy to anyone.",
+      author: "MATSIM Sp. z o.o.",
+      stars: 5,
+      platform: "Upwork",
+      country: "Poland"
+    },
+    liveUrl: "https://oleksandr-vyshnevskyi.github.io/IMLwebsite.github.io/"
+  },
+
+  {
+    id: 23,
+    slug: "crm-calendar",
+    title: "CRM Calendar — AI SaaS Landing",
+    type: "SaaS Landing Page",
+    stack: ["HTML", "Tailwind CSS", "JavaScript", "GSAP", "ScrollTrigger", "Swiper", "SplitType"],
+    year: "2025",
+    country: "Italy",
+    client: "SaaS startup · AI marketing calendar",
+    platform: "Fiverr",
+    image: "images/CRM.webp",
+    gallery: [
+      { type: "image", src: "images/CRM1.webp" },
+      { type: "image", src: "images/CRM2.webp" },
+      { type: "image", src: "images/CRM3.webp" },
+      { type: "image", src: "images/CRM4.webp" },
+    ],
+    brief: "A landing page for an AI tool that builds a brand's email and SMS campaign calendar in minutes. A repeat order from the same client: I designed the page and built it with placeholder content for the client to fill in.",
+    deliverables: [
+      "Own design and responsive layout",
+      "Hero image slider (Swiper)",
+      "Text and scroll animations with GSAP, ScrollTrigger and SplitType",
+      "Feature accordion",
+      "Four-tier pricing section",
+      "Footer with newsletter form"
+    ],
+    review: {
+      text: "Oleksandr is very nice to work with. Everything was done very quickly and the quality was very good.",
+      author: "Ivan D.",
+      stars: 5,
+      platform: "Fiverr",
+      country: "Italy"
+    },
+    liveUrl: "https://oleksandr-vyshnevskyi.github.io/CRM.github.io/"
+  },
+
+  {
     id: 4,
     slug: "casehug",
     title: "CaseHug — CS2 Skin Platform",
