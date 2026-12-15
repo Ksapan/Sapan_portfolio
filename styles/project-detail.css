@@ -384,6 +384,36 @@
   background: rgba(90,169,242,.05);
 }
 
+.pd-review-sub {
+  margin-top: var(--sp-24);
+  padding-top: var(--sp-24);
+  border-top: 1px solid var(--w-05);
+}
+
+.pd-review-sub-label {
+  display: inline-block;
+  margin-bottom: var(--sp-8);
+  font-size: .68rem;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--fiverr);
+}
+
+.pd-review-sub-quote {
+  margin: 0 0 var(--sp-8);
+  font-size: var(--fs-body-sm);
+  font-weight: 300;
+  font-style: italic;
+  line-height: var(--lh-body);
+  color: var(--m);
+  quotes: none;
+}
+
+.pd-review-sub-author {
+  font-size: var(--fs-label);
+  color: var(--m);
+}
+
 .pd-review-role {
   margin: .1rem 0 var(--sp-4);
   font-size: var(--fs-label);

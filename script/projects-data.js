@@ -82,6 +82,11 @@ const PROJECTS = [
       platform: "LinkedIn",
       country: "United Kingdom"
     },
+    review2: {
+      text: "Excellent service, communication and delivery. We would recommend Oleksandr to anyone requiring a website refresh.",
+      author: "ad_aerospace",
+      platform: "Fiverr"
+    },
     liveUrl: "https://ad-aero.com/"
   },
 
@@ -402,6 +407,11 @@ const PROJECTS = [
       stars: 5,
       platform: "LinkedIn",
       country: "United States"
+    },
+    review2: {
+      text: "Oleksandr truly impressed with an attention to detail and coding expertise that exceeded expectations. His proactive communication and ability to deliver on time made working with him a seamless experience. A fantastic choice in website development!",
+      author: "Igor K.",
+      platform: "Fiverr"
     },
     liveUrl: "https://oleksandr-vyshnevskyi.github.io/HTP.github.io/"
   },

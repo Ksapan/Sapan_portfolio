@@ -65,8 +65,10 @@
       const platform = r.platform ? `<span class="pd-review-platform pd-review-platform--${r.platform.toLowerCase()}">${r.platform}</span>` : '';
       const location = r.country ? `<span class="pd-review-location">${r.country}</span>` : '';
       const role = r.role ? `<div class="pd-review-role">${r.role.replace(/&/g, '&amp;')}</div>` : '';
+      const r2 = p.review2;
+      const sub = r2 ? `<div class="pd-review-sub"><span class="pd-review-sub-label">${T(`${r2.platform} review`)}</span><blockquote class="pd-review-sub-quote">"${r2.text}"</blockquote><span class="pd-review-sub-author">— ${r2.author}</span></div>` : '';
       const initials = r.initials || (r.author ? r.author.slice(0, 2).toUpperCase() : '?');
-      html += `<div class="pd-review">${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer"><div class="pd-review-avatar">${initials}</div><div class="pd-review-meta"><div class="pd-review-author">${r.author}</div>${role}<div class="pd-review-tags">${location}${platform}</div></div></div></div>`;
+      html += `<div class="pd-review">${stars}<blockquote class="pd-review-quote">"${r.text}"</blockquote><div class="pd-review-footer"><div class="pd-review-avatar">${initials}</div><div class="pd-review-meta"><div class="pd-review-author">${r.author}</div>${role}<div class="pd-review-tags">${location}${platform}</div></div></div>${sub}</div>`;
     }
     return html;
   }
