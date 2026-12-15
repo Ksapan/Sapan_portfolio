@@ -401,7 +401,7 @@ const PROJECTS = [
     ],
     review: {
       text: "I had a great experience working with Oleksandr. He was professional, knowledgeable, and attentive to my needs throughout the process. I truly appreciate his hard work and would highly recommend Oleksandr to anyone looking for website design and development services!",
-      author: "Igor Kanda",
+      author: "Igor K.",
       role: "President, Brains Workgroup, Inc.",
       initials: "IK",
       stars: 5,
