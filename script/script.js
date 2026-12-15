@@ -1169,7 +1169,6 @@ gsap.registerPlugin(ScrollTrigger);
       originals.forEach(c => {
         const cl = c.cloneNode(true);
         cl.setAttribute('aria-hidden', 'true');
-        cl.inert = true;
         cl.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
         cl.querySelectorAll('img').forEach(i => { i.draggable = false; });
         track.appendChild(cl);
