@@ -444,5 +444,31 @@
    "platform": "Fiverr",
    "country": "Włochy"
   }
+ },
+ "oponyplus": {
+  "title": "OponyPlus — strona wulkanizacji",
+  "type": "Strona lokalnej firmy",
+  "client": "Projekt koncepcyjny · Wulkanizacja w Warszawie",
+  "brief": "Strona lokalnej wulkanizacji w Warszawie: klient sprawdza orientacyjną cenę dla swojego auta, widzi, co robi warsztat i kiedy jest otwarty, i znajduje dojazd. Interfejs po polsku, ukraińsku i angielsku; marka, adres i numer telefonu są fikcyjne (projekt koncepcyjny).",
+  "deliverables": [
+   "Kalkulator ceny: pojazd, usługi, rozmiar i typ felgi, dodatki, paragon z sumą i czasem pracy",
+   "Siedem usług z cenami od; na desktopie za kursorem podąża zdjęcie",
+   "Demo asystenta z czterema scenariuszami rozmów, ceny z modułu cennika",
+   "Status otwarte / zamknięte na żywo w czasie warszawskim, z godzinami sezonowymi",
+   "Polski, ukraiński i angielski z lokalizowanymi adresami URL",
+   "Testy jednostkowe (Vitest) i CI ze sprawdzeniem typów, testami i buildem"
+  ],
+  "caseStudy": {
+   "challenge": "Większość telefonów do wulkanizacji to te same pytania: ile kosztuje, ile potrwa, czy trzeba się umawiać. Strona ma na nie odpowiadać, zanim zadzwoni telefon — klient oszczędza rozmowę, a mechanik czas w sezonie.",
+   "approach": [
+    "Cennik i zasady wyceny są w jednym module, który zasila kalkulator, listę usług i demo asystenta, więc ceny nigdy się nie rozjeżdżają.",
+    "Zasady typu „wyważanie wliczone w wymianę opon” albo „wymiana opon i zamiana kół wykluczają się” są w tym module, a nie w interfejsie.",
+    "Status otwarte / zamknięte liczony jest w czasie warszawskim przez Intl.DateTimeFormat i renderowany tylko po stronie klienta, żeby uniknąć błędu hydracji; wiosną i jesienią obowiązują dłuższe godziny.",
+    "Kalkulator używa prawdziwych radio buttonów i checkboxów ostylowanych jako karty, więc działa z klawiaturą i czytnikiem ekranu bez dodatkowego ARIA.",
+    "Trzy języki z lokalizowanymi adresami przez next-intl, metadane i hreflang dla każdego języka, dane strukturalne TireShop i FAQPage.",
+    "GSAP ze SplitText animuje nagłówki, opona obraca się przy przewijaniu, a Lenis wygładza scroll; przy ograniczonym ruchu wszystko jest wyłączone."
+   ],
+   "result": "Trzyjęzyczna strona z kalkulatorem ceny, statusem otwarcia na żywo i demo asystenta; logika cennika i godzin otwarcia pokryta 23 testami jednostkowymi, CI przy każdym pushu, opublikowana na Vercel."
+  }
  }
 }

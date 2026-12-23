@@ -303,6 +303,47 @@ const PROJECTS = [
   },
 
   {
+    id: 24,
+    slug: "oponyplus",
+    title: "OponyPlus — Tyre Shop Website",
+    type: "Local Business Website",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "next-intl", "GSAP", "Lenis", "Vitest", "GitHub Actions"],
+    year: "2026",
+    client: "Concept project · Local tyre shop in Warsaw",
+    image: "images/OponyPlus.webp",
+    gallery: [
+      { type: "image", src: "images/OponyPlus1.webp" },
+      { type: "image", src: "images/OponyPlus2.webp" },
+      { type: "image", src: "images/OponyPlus3.webp" },
+      { type: "image", src: "images/OponyPlus4.webp" },
+      { type: "image", src: "images/OponyPlus5.webp" },
+    ],
+    brief: "A website for a local tyre shop in Warsaw: customers check an indicative price for their car, see what the shop does and when it is open, and find the way there. Interface in Polish, Ukrainian and English; the brand, address and phone number are fictional (concept project).",
+    caseStudy: {
+      challenge: "Most calls to a tyre shop are the same questions: how much, how long, do I need to book. The site should answer them before the phone rings — it saves the customer a call and the mechanic's time in peak season.",
+      approach: [
+        "The price list and quote rules live in one pricing module that feeds the calculator, the service list and the assistant demo, so prices never disagree.",
+        "Rules such as \"balancing is included with a tyre change\" or \"a tyre change and a wheel swap exclude each other\" sit in that module, not in the UI.",
+        "Open / closed status is calculated in Warsaw time with Intl.DateTimeFormat and rendered on the client only, to avoid a hydration mismatch; spring and autumn seasons have longer hours.",
+        "The calculator uses real radio buttons and checkboxes styled as cards, so it works with a keyboard and a screen reader without extra ARIA.",
+        "Three languages with localized URLs via next-intl, per-locale metadata and hreflang, TireShop and FAQPage structured data.",
+        "GSAP with SplitText animates the headings, the tyre spins with the scroll and Lenis smooths scrolling; with reduced motion all of it is switched off."
+      ],
+      result: "A three-language site with a price calculator, live opening status and an assistant demo; pricing and opening-hours logic covered by 23 unit tests, CI on every push, live on Vercel."
+    },
+    deliverables: [
+      "Price calculator: vehicle, services, rim size and type, extras, receipt with total and work time",
+      "Seven services with starting prices; photo preview follows the cursor on desktop",
+      "Assistant demo with four scripted conversations, prices from the pricing module",
+      "Live open / closed status in Warsaw time with seasonal hours",
+      "Polish, Ukrainian and English with localized URLs",
+      "Unit tests (Vitest) and CI with type check, tests and build"
+    ],
+    liveUrl: "https://oponyplus.vercel.app/",
+    codeUrl: "https://github.com/oleksandr-vyshnevskyi/oponyplus"
+  },
+
+  {
     id: 1,
     slug: "nations-on-fire",
     title: "Nations On Fire",
