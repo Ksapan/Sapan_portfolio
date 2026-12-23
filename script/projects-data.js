@@ -469,7 +469,6 @@ const PROJECTS = [
     platform: "Upwork",
     image: "images/IML.webp",
     gallery: [
-      { type: "image", src: "images/IML1.webp" },
       { type: "image", src: "images/IML2.webp" },
       { type: "image", src: "images/IML3.webp" },
       { type: "image", src: "images/IML4.webp" },
@@ -505,7 +504,6 @@ const PROJECTS = [
     platform: "Fiverr",
     image: "images/CRM.webp",
     gallery: [
-      { type: "image", src: "images/CRM1.webp" },
       { type: "image", src: "images/CRM2.webp" },
       { type: "image", src: "images/CRM3.webp" },
       { type: "image", src: "images/CRM4.webp" },
