@@ -8,14 +8,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ─── Primary SEO ─── -->
-  <title>Privacy Policy — Oleksandr Vyshnevskyi</title>
-  <meta name="description" content="How vyshnevsky.com handles personal data sent through the contact form.">
-  <meta name="author" content="Oleksandr Vyshnevskyi">
+  <title>Privacy Policy — Sapan Kumar</title>
+  <meta name="description" content="How Sapan Kumar's portfolio handles personal data sent through the contact form.">
+  <meta name="author" content="Sapan Kumar">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://vyshnevsky.com/privacy">
-  <link rel="alternate" hreflang="en" href="https://vyshnevsky.com/privacy">
-  <link rel="alternate" hreflang="pl" href="https://vyshnevsky.com/pl/privacy">
-  <link rel="alternate" hreflang="x-default" href="https://vyshnevsky.com/privacy">
 
   <!-- ─── Favicon ─── -->
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
@@ -31,7 +27,79 @@
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/buttons.css">
   <link rel="stylesheet" href="styles/legal.css">
-
+  <style>
+    @keyframes pvRise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pv-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+    .pv-stat {
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(61, 255, 143, 0.22);
+      background: rgba(61, 255, 143, 0.04);
+      animation: pvRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .pv-stat:nth-child(2) { animation-delay: 0.08s; }
+    .pv-stat:nth-child(3) { animation-delay: 0.16s; }
+    .pv-stat:hover {
+      transform: translateY(-3px);
+      border-color: rgba(61, 255, 143, 0.55);
+      box-shadow: 0 12px 28px -16px rgba(61, 255, 143, 0.35);
+    }
+    .pv-stat-k {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--g);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .pv-stat-v {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--t-bright);
+    }
+    .pv-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .pv-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid var(--w-08);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--t);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .pv-chip:hover {
+      border-color: var(--g);
+      color: var(--g);
+      transform: translateY(-1px);
+    }
+    .legal section {
+      padding: 22px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--w-08);
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 18px;
+      animation: pvRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: border-color 0.25s ease;
+    }
+    .legal section:hover {
+      border-color: rgba(61, 255, 143, 0.3);
+    }
+  </style>
 </head>
 
 <body data-page="privacy">
@@ -42,22 +110,20 @@
 
   <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- NAV -->
+  <!-- NAV -->
   <nav id="nav">
-    <a class="logo" href="/">OV.</a>
+    <a class="logo" href="/">SK.</a>
 
-    <!-- scrolled state links (always visible on inner pages) -->
     <div class="nav-scrolled-links">
       <a href="/#about">About</a>
       <a href="/#skills">Skills</a>
-      <a href="/projects/">Projects</a>
+      <a href="/#projects">Projects</a>
       <a href="/#contact">Contact</a>
-      <a href="/cv/cv.pdf" data-href-pl="/cv/cv-pl.pdf" class="nav-cv-btn btn btn--secondary btn--s" target="_blank" rel="noopener">CV <span class="btn__icon btn__icon--down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a>
-      <span class="nav-lang"><a href="/privacy" class="nav-lang-link" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pl/privacy" class="nav-lang-link" data-lang="pl" hreflang="pl" lang="pl">PL</a></span>
+      <a href="/cv/cv.pdf" class="nav-cv-btn btn btn--secondary btn--s" target="_blank" rel="noopener">CV <span class="btn__icon btn__icon--down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a>
     </div>
     <div class="nav-scrolled-time">
       <span id="navTimeS">--:--:--</span>
-      <span class="nav-scrolled-tz">CET</span>
+      <span class="nav-scrolled-tz">IST</span>
     </div>
 
     <button type="button" class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
@@ -69,72 +135,79 @@
   <div class="nav-mobile" id="navMobile">
     <a href="/#about" class="nm-link">About</a>
     <a href="/#skills" class="nm-link">Skills</a>
-    <a href="/projects/" class="nm-link">Projects</a>
+    <a href="/#projects" class="nm-link">Projects</a>
     <a href="/#contact" class="nm-link">Contact</a>
-    <a href="/cv/cv.pdf" data-href-pl="/cv/cv-pl.pdf" class="nm-cv" target="_blank" rel="noopener">Download CV</a>
-    <div class="nm-lang"><a href="/privacy" class="nm-lang-link" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pl/privacy" class="nm-lang-link" data-lang="pl" hreflang="pl" lang="pl">PL</a></div>
+    <a href="/cv/cv.pdf" class="nm-cv" target="_blank" rel="noopener">Download CV</a>
     <div class="nm-time-block">
       <span class="nm-time-label">Local time</span>
       <span id="nmTime">--:--:--</span>
-      <span class="nm-time-tz">CET</span>
+      <span class="nm-time-tz">IST</span>
     </div>
   </div>
 
   <main class="legal wrap" id="main">
-    <div class="stag">Legal</div>
+    <div class="stag">Legal &amp; Transparency</div>
     <h1 class="legal-title">Privacy Policy</h1>
-    <p class="legal-updated">Last updated: <time datetime="2026-09-25">25 September 2026</time></p>
+    <p class="legal-updated">Last updated: <time datetime="2026-12-25">25 December 2026</time></p>
+
+    <div class="pv-hero-grid">
+      <div class="pv-stat">
+        <div class="pv-stat-k">Tracking Cookies</div>
+        <div class="pv-stat-v">Zero (0)</div>
+      </div>
+      <div class="pv-stat">
+        <div class="pv-stat-k">Data Selling</div>
+        <div class="pv-stat-v">Never</div>
+      </div>
+      <div class="pv-stat">
+        <div class="pv-stat-k">Contact Purpose</div>
+        <div class="pv-stat-v">Replies Only</div>
+      </div>
+    </div>
 
     <section>
       <h2>1. Who is responsible for your data</h2>
-      <p>The controller of personal data processed through this website is <strong>Oleksandr Vyshnevskyi</strong>, a freelance front-end developer based in Poland. Contact: <a href="mailto:oleksandr.vyshnevskyi.work@gmail.com">oleksandr.vyshnevskyi.work@gmail.com</a>.</p>
+      <p>The controller of personal data processed through this portfolio is <strong>Sapan Kumar</strong>, a Software Engineer based in Ahmedabad, India. Contact: <a href="mailto:ksapan73@gmail.com">ksapan73@gmail.com</a>.</p>
     </section>
 
     <section>
       <h2>2. What data is collected</h2>
-      <p>Only the data you choose to send through the contact form:</p>
+      <p>Only the information you voluntarily submit through the contact form:</p>
       <ul>
-        <li>name and email address,</li>
-        <li>project type, deadline and project description,</li>
-        <li>optionally — your WhatsApp / Telegram contact.</li>
+        <li>Your name and email address,</li>
+        <li>The topic you select (Job opportunity, Freelance project, or Something else),</li>
+        <li>Your message content.</li>
       </ul>
-      <p>If you write to me by email, I receive your email address and the content of your message.</p>
     </section>
 
     <section>
-      <h2>3. Why and on what legal basis</h2>
-      <p>Your data is used only to reply to your enquiry, prepare an estimate and — if we decide to work together — to carry out the project. The legal basis is Art. 6(1)(b) GDPR (steps taken at your request before entering into a contract, and performance of a contract) and Art. 6(1)(f) GDPR (my legitimate interest in replying to messages sent to me).</p>
-      <p>Providing the data is voluntary, but without an email address I can't reply to you.</p>
+      <h2>3. How your data is used</h2>
+      <p>Your details are used strictly to read and reply to your enquiry, and to send a one-time confirmation email acknowledging your message. Your data is never sold, shared for marketing, or added to any mailing list.</p>
     </section>
 
     <section>
-      <h2>4. Who else processes the data</h2>
-      <ul>
-        <li><strong>Formspree, Inc.</strong> (USA) — delivers contact-form messages to my inbox and acts as a data processor. Data transferred outside the EEA is protected by the safeguards described in Formspree's <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">privacy policy</a> and data processing agreement.</li>
-        <li><strong>Google (Gmail)</strong> — my email provider, where replies and messages are stored.</li>
-        <li><strong>GitHub, Inc.</strong> (GitHub Pages) — hosts this website and may log technical data such as your IP address for security purposes.</li>
-      </ul>
-      <p>Your data is never sold or used for marketing.</p>
+      <h2>4. Services &amp; tech stack behind this site</h2>
+      <p>This portfolio is built with lightweight, modern web technologies and uses only minimal services to deliver contact messages:</p>
+      <div class="pv-stack">
+        <span class="pv-chip">HTML5 / CSS3</span>
+        <span class="pv-chip">JavaScript ES6+</span>
+        <span class="pv-chip">Three.js / WebGL</span>
+        <span class="pv-chip">GSAP</span>
+        <span class="pv-chip">Node.js</span>
+        <span class="pv-chip">Nodemailer</span>
+        <span class="pv-chip">Gmail SMTP</span>
+        <span class="pv-chip">Vercel / GitHub</span>
+      </div>
     </section>
 
     <section>
-      <h2>5. How long it is kept</h2>
-      <p>Enquiries that don't lead to a project are deleted within 12 months. If we work together, correspondence is kept for as long as needed to complete the project and for the period required by law (e.g. tax and accounting rules) or to handle possible claims.</p>
+      <h2>5. Cookies and analytics</h2>
+      <p>This website does not use advertising cookies, analytics trackers, or third-party behavioral profiling scripts. Fonts and assets are served locally for speed and privacy.</p>
     </section>
 
     <section>
-      <h2>6. Your rights</h2>
-      <p>You have the right to access your data, correct it, have it deleted, restrict or object to its processing, and to data portability. To use any of these rights, just email me. You also have the right to lodge a complaint with the Polish supervisory authority — the President of the Personal Data Protection Office (<a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">UODO</a>), ul. Stawki 2, 00-193 Warszawa.</p>
-    </section>
-
-    <section>
-      <h2>7. Cookies and tracking</h2>
-      <p>This website does not use cookies, analytics or any tracking tools. Fonts, scripts and map data are served from this domain — no third-party requests are made while you browse. A request to Formspree is made only when you submit the contact form.</p>
-    </section>
-
-    <section>
-      <h2>8. Changes</h2>
-      <p>If this policy changes, the updated version will be published on this page with a new date.</p>
+      <h2>6. Your rights &amp; contact</h2>
+      <p>You can request access to or deletion of any message you've sent at any time by emailing <a href="mailto:ksapan73@gmail.com">ksapan73@gmail.com</a>.</p>
     </section>
 
     <a href="/" class="legal-back">← Back to home</a>
@@ -142,77 +215,59 @@
 
   </div><!-- /page-content -->
 
-<!-- FOOTER -->
+  <!-- FOOTER -->
   <footer id="footer">
     <canvas class="foot-canvas" id="footCanvas"></canvas>
     <div class="foot-grid"></div>
-
-    <!-- Variant B glow: horizontal band + double line -->
     <div class="foot-glow-band" aria-hidden="true"></div>
 
     <div class="foot-inner">
-
-      <!-- Col 1: Brand -->
       <div class="foot-col foot-col--brand">
-       <a class="foot-logo" href="/"> OV.</a>
-        <p class="foot-tagline">Front-End Developer<br>React · TypeScript</p>
+        <a class="foot-logo" href="/">SK.</a>
+        <p class="foot-tagline">Software Engineer<br>Node.js · React · TypeScript</p>
       </div>
 
-      <!-- Col 2: Navigate -->
       <div class="foot-col">
         <div class="foot-col-title">Navigate</div>
         <ul class="foot-links">
           <li><a href="/#about">About</a></li>
           <li><a href="/#skills">Skills</a></li>
-          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/#projects">Projects</a></li>
           <li><a href="/#contact">Contact</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Profiles -->
       <div class="foot-col">
         <div class="foot-col-title">Profiles</div>
         <ul class="foot-links">
-          <li><a href="https://www.linkedin.com/in/oleksandr-vyshnevskyi-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/oleksandr-vyshnevskyi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.fiverr.com/vyshnevsky" target="_blank" rel="noopener noreferrer">Fiverr</a></li>
-          <li><a href="https://www.upwork.com/freelancers/~01569a3bc56c0a5504" target="_blank" rel="noopener noreferrer">UpWork</a></li>
+          <li><a href="https://www.linkedin.com/in/sapankumar55" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/Ksapan" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:ksapan73@gmail.com">Email</a></li>
         </ul>
       </div>
 
-      <!-- Col 4: Info -->
       <div class="foot-col foot-col--info">
         <div class="foot-info-item">
           <span class="foot-col-label">Local time</span>
           <div class="foot-time" id="footTime">--:--:--</div>
-          <div class="foot-tz">CET</div>
+          <div class="foot-tz">IST</div>
         </div>
         <div class="foot-info-item">
           <span class="foot-col-label">Region</span>
-          <div class="foot-info-val">Poland · EU</div>
+          <div class="foot-info-val">Ahmedabad, India</div>
         </div>
       </div>
-
-    </div><!-- /foot-inner -->
+    </div>
 
     <div class="foot-divider"></div>
 
     <div class="foot-bottom">
-      <span class="foot-copy"><span>© <span id="footYear"></span> Oleksandr Vyshnevskyi — Designed &amp; built from scratch.</span> <span class="foot-copy-sep">·</span> <a href="/privacy" class="foot-legal">Privacy Policy</a></span>
-      <a href="#" class="foot-back">
-        Back to top
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M7 12V2M2 7l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
+      <span class="foot-copy">© 2026 Sapan Kumar — Software Engineer.</span>
+      <a href="#top" class="foot-top">Back to top ↑</a>
     </div>
-
   </footer>
 
-  <script src="script/vendor/gsap.min.js" defer></script>
-  <script src="script/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="script/transition.js" defer></script>
-  <script src="script/common.js" defer></script>
-
+  <script src="script/common.js"></script>
+  <script src="script/script.js"></script>
 </body>
 </html>

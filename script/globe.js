@@ -68,7 +68,7 @@
 
   /* ── Globe group ── */
   const globe = new THREE.Group();
-  const HOME = { lat: 52.0, lng: 19.4 };
+  const HOME = { lat: 23.0225, lng: 72.5714 };
   globe.rotation.x = 0.22;
   globe.rotation.y = -(HOME.lng + 90) * Math.PI / 180;
   scene.add(globe);
@@ -427,7 +427,7 @@
     homeLabel = document.createElement('div');
     homeLabel.className = 'globe-home';
     homeLabel.setAttribute('aria-hidden', 'true');
-    homeLabel.textContent = window.T ? window.T('Currently in Poland') : 'Currently in Poland';
+    homeLabel.textContent = window.T ? window.T('Ahmedabad, India') : 'Ahmedabad, India';
     heroEl.appendChild(homeLabel);
   }
 

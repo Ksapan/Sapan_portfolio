@@ -1442,19 +1442,21 @@ document.querySelectorAll('.cv-pick').forEach(pick => {
     const topic = (topics.find(r => r.checked) || {}).value || 'Other';
     send.classList.add('is-loading');
     send.disabled = true;
-    fetch('https://formspree.io/f/mpqneqjq', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
+        access_key: 'a3265346-007c-4564-bf46-af44f377facb',
+        subject: `[Portfolio · ${topic}] ${name.value.trim()}`,
+        from_name: name.value.trim(),
         topic,
         name: name.value.trim(),
         email: email.value.trim(),
         message: msg.value.trim(),
-        _subject: `[${topic}] ${name.value.trim()}`,
-        _gotcha: document.getElementById('cf-website').value
+        botcheck: document.getElementById('cf-website').value
       })
     })
-      .then(r => { if (!r.ok) throw new Error(String(r.status)); showDone(); })
+      .then(r => r.json().then(data => { if (!r.ok || !data.success) throw new Error(data.message || String(r.status)); showDone(); }))
       .catch(() => sendErr.classList.add('is-visible'))
       .finally(() => { send.classList.remove('is-loading'); send.disabled = false; });
   });
@@ -1508,4 +1510,79 @@ document.querySelectorAll('.cv-pick').forEach(pick => {
       gsap.to(body, { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .12, delay: .2, clearProps: 'transform' });
     }
   });
+})();
+
+/* ── Custom Animated Cursor ── */
+(function () {
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canHover || reduce) return;
+
+  const dot = document.createElement('div');
+  const ring = document.createElement('div');
+  dot.className = 'fx-cursor-dot';
+  ring.className = 'fx-cursor-ring';
+  dot.setAttribute('aria-hidden', 'true');
+  ring.setAttribute('aria-hidden', 'true');
+  document.body.append(ring, dot);
+  document.body.classList.add('has-cursor');
+
+  let mx = window.innerWidth / 2;
+  let my = window.innerHeight / 2;
+  let rx = mx;
+  let ry = my;
+  let raf = 0;
+
+  const tick = () => {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+    }
+  };
+
+  window.addEventListener('pointermove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    document.body.classList.add('is-cursor-on');
+    if (!raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    document.body.classList.remove('is-cursor-on');
+  });
+
+  window.addEventListener('pointerdown', () => document.body.classList.add('is-cursor-down'), { passive: true });
+  window.addEventListener('pointerup', () => document.body.classList.remove('is-cursor-down'), { passive: true });
+
+  const interactive = 'a, button, [role="button"], .stk-chip, .stk-item, .pjx-card, .pjx-arrow, .xp-head, input, textarea';
+  document.addEventListener('pointerover', (e) => {
+    if (e.target.closest && e.target.closest(interactive)) {
+      document.body.classList.add('is-cursor-hover');
+    }
+  }, { passive: true });
+  document.addEventListener('pointerout', (e) => {
+    if (e.target.closest && e.target.closest(interactive)) {
+      document.body.classList.remove('is-cursor-hover');
+    }
+  }, { passive: true });
+})();
+
+/* ── Mobile Skills Horizontal Card Overlap on Scroll ── */
+(function () {
+  const list = document.querySelector('.stk-items');
+  if (!list) return;
+  let tm;
+  list.addEventListener('scroll', () => {
+    if (list.scrollLeft > 8) list.classList.add('is-overlap');
+    else list.classList.remove('is-overlap');
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      if (list.scrollLeft <= 8) list.classList.remove('is-overlap');
+    }, 150);
+  }, { passive: true });
 })();

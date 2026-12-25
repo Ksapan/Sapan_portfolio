@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+  <meta name="theme-color" content="#07090A">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Sapan Kumar</title>
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+  <link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/fonts.css">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="stylesheet" href="/styles/buttons.css">
+  <link rel="stylesheet" href="/styles/project-detail.css">
+  <style>
+    @keyframes pdRise {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #pdHero .pd-hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      padding-top: 6rem;
+      padding-bottom: 5rem;
+    }
+    #pdHero .pd-breadcrumb {
+      font-size: .88rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: .35rem;
+      animation: pdRise .55s cubic-bezier(.16,1,.3,1) both;
+    }
+    #pdHero .pd-meta-top {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      animation: pdRise .6s .06s cubic-bezier(.16,1,.3,1) both;
+    }
+    #pdHero .pd-type {
+      display: inline-flex;
+      padding: .38rem .95rem;
+      border-radius: 999px;
+      background: rgba(61,255,143,.14);
+      border: 1px solid rgba(61,255,143,.35);
+      color: var(--g);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+    }
+    #pdHero .pd-year {
+      display: inline-flex;
+      padding: .38rem .85rem;
+      border-radius: 999px;
+      border: 1px solid var(--w-20);
+      background: var(--w-05);
+      font-size: .82rem;
+      letter-spacing: .08em;
+      color: var(--t);
+    }
+    #pdHero .pd-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -.035em;
+      margin: .2rem 0 0;
+      color: var(--t-bright);
+      animation: pdRise .7s .12s cubic-bezier(.16,1,.3,1) both;
+    }
+    #pdHero .pd-brief {
+      max-width: 640px;
+      font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+      line-height: 1.7;
+      color: var(--t);
+      margin: 0;
+      animation: pdRise .75s .18s cubic-bezier(.16,1,.3,1) both;
+    }
+    #pdHero .pd-hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: .65rem;
+      animation: pdRise .8s .24s cubic-bezier(.16,1,.3,1) both;
+    }
+  </style>
+</head>
+
+<body data-page="project">
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <nav id="nav" class="s">
+    <a class="logo" href="/">SK.</a>
+    <div class="nav-scrolled-links">
+      <a href="/#about">About</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#contact">Contact</a>
+      <a href="/cv/cv.pdf" class="nav-cv-btn btn btn--secondary btn--s" target="_blank" rel="noopener">CV <span class="btn__icon btn__icon--down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></span></a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light mode" aria-pressed="false">
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span class="theme-lbl">Light</span>
+      </button>
+    </div>
+    <div class="nav-scrolled-time">
+      <span id="navTimeS">--:--:--</span>
+      <span class="nav-scrolled-tz">IST</span>
+    </div>
+    <button type="button" class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav-mobile" id="navMobile">
+    <a href="/#about" class="nm-link">About</a>
+    <a href="/#skills" class="nm-link">Skills</a>
+    <a href="/#projects" class="nm-link nm-active">Projects</a>
+    <a href="/#contact" class="nm-link">Contact</a>
+    <a href="/cv/cv.pdf" class="nm-cv" target="_blank" rel="noopener">Download CV</a>
+    <div class="nm-time-block">
+      <span class="nm-time-label">Local time</span>
+      <span id="nmTime">--:--:--</span>
+      <span class="nm-time-tz">IST</span>
+    </div>
+  </div>
+
+  <main id="pdMain">
+    <section class="pd-hero" id="pdHero">
+      <div class="pd-hero-bg" id="pdHeroBg" style="filter:blur(2px) brightness(.75);opacity:.82;transform:scale(1.02)"></div>
+      <div class="pd-hero-overlay" style="background:linear-gradient(90deg,rgba(7,9,10,.86) 0%,rgba(7,9,10,.42) 55%,rgba(7,9,10,.16) 100%),linear-gradient(0deg,rgba(7,9,10,.92) 0%,rgba(7,9,10,.1) 38%,transparent 100%)"></div>
+      <div class="pd-hero-content wrap">
+        <a class="pd-breadcrumb" href="/#skills">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          All Projects
+        </a>
+        <div class="pd-meta-top">
+          <span class="pd-type" id="pdType"></span>
+          <span class="pd-year" id="pdYear"></span>
+        </div>
+        <h1 class="pd-title" id="pdTitle">Loading…</h1>
+        <p class="pd-brief" id="pdBrief"></p>
+        <div class="pd-hero-ctas" id="pdCtas"></div>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding: 4rem 0 6rem;">
+      <div style="display:grid;gap:2.5rem;max-width:900px;">
+        <div>
+          <div class="stag">Highlights</div>
+          <h2 class="sh" style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:1.25rem;">What I Built</h2>
+          <ul id="pdPoints" style="display:grid;gap:.8rem;padding-left:1.25rem;color:var(--t);line-height:1.65;font-size:var(--fs-body);"></ul>
+        </div>
+        <div>
+          <div class="stag">Tech Stack</div>
+          <div id="pdStack" style="display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/script/common.js" defer></script>
+  <script>
+    (function () {
+      var DATA = {
+        aoh: {
+          title: 'AI on Hunt (AOH)',
+          type: 'SAAS PLATFORM · ELITE WORKFORCE',
+          year: '2026',
+          bg: '/images/projects/aionhunt-banner.png',
+          brief: 'Multi-tenant recruitment SaaS platform featuring isolated workspace environments for Recruiters, Bench Marketers, and Candidates.',
+          points: [
+            'Reduced average API response time by 38% (420ms → 260ms) using Redis caching and PostgreSQL index optimization.',
+            'Supports 210k+ monthly active users with <2% error rate and RBAC multi-tenant isolation.',
+            'Built a Manifest V3 Chrome Extension interacting with backend APIs to extract candidate data and autofill external ATS forms.'
+          ],
+          stack: ['Node.js', 'Express.js', 'React.js', 'MongoDB', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+          live: 'https://aionhunt.com/'
+        },
+        automationowl: {
+          title: 'AutomationOwl',
+          type: 'WORKFLOW & AI AUTOMATION',
+          year: '2026',
+          bg: '/images/projects/automationowl-banner.jpg',
+          brief: 'Distributed workflow and AI automation platform orchestrating dynamic multi-step task execution, retries, and webhooks.',
+          points: [
+            'Configured Redis-backed BullMQ pipelines processing 520k jobs/day with 99.9% success rate.',
+            'Cut downstream task latency by 45% for 12 enterprise clients.',
+            'Containerized with Docker and deployed high-availability production environments on AWS EC2 behind Nginx.'
+          ],
+          stack: ['Node.js', 'React.js', 'BullMQ', 'Redis', 'Docker', 'OpenAI API', 'n8n', 'AWS'],
+          live: 'https://automationowl.com'
+        },
+        yogliving: {
+          title: 'YogLiving',
+          type: 'WELLNESS BOOKING PLATFORM',
+          year: '2025',
+          bg: '/images/logos/yogliving.png',
+          brief: 'End-to-end wellness booking and appointment scheduling platform with real-time transactional slot reservation and conflict resolution.',
+          points: [
+            'Integrated Razorpay payment gateways using async webhook listeners for reliable capture and instant receipts.',
+            'Built partner management and booking workflows across frontend and backend.',
+            'Designed normalized database operations for low-latency booking updates.'
+          ],
+          stack: ['Next.js', 'React.js', 'Node.js', 'MongoDB', 'Razorpay', 'Webhooks'],
+          live: 'https://yogliving.com'
+        },
+        payroll: {
+          title: 'Payroll & Enterprise ERP',
+          type: 'ENTERPRISE ERP · SM INFOSOFT',
+          year: '2025',
+          bg: '/images/logos/sminfosoft.png',
+          brief: 'Full-stack ERP modules for employee attendance tracking, geolocation check-in/out, and statutory compliance (PF, ESIC, TDS).',
+          points: [
+            'Implemented salary calculation logic using configurable salary components and prorated leave rules.',
+            'Structured PostgreSQL relational schemas and MongoDB collections for concurrent multi-branch transactional data.',
+            'Built maintainable REST APIs for payroll runs and employee records.'
+          ],
+          stack: ['Node.js', 'Express.js', 'React.js', 'PostgreSQL', 'MongoDB', 'REST APIs'],
+          code: 'https://github.com/Ksapan/payroll_backend'
+        },
+        myjobs: {
+          title: 'MYJobs',
+          type: 'WEB APP · GITHUB',
+          year: '2026',
+          bg: '/images/projects/catalog-thumb.webp',
+          brief: 'Candidate-focused job discovery platform helping users search, filter, and track relevant job opportunities.',
+          points: ['Clean job search and listing workflow built with modular JavaScript.'],
+          stack: ['JavaScript', 'Node.js', 'REST APIs'],
+          code: 'https://github.com/Ksapan/MYJobs'
+        },
+        'ai-interview': {
+          title: 'AI Interview & Voice System',
+          type: 'AI APP · VERCEL',
+          year: '2025',
+          bg: '/images/projects/strata-thumb.webp',
+          brief: 'Voice-based AI mock interview platform for interactive candidate assessment and practice.',
+          points: ['Integrated VAPI AI voice capabilities into interactive interview sessions.', 'Built with TypeScript and deployed on Vercel.'],
+          stack: ['TypeScript', 'Next.js', 'VAPI AI', 'Vercel'],
+          live: 'https://ai-mock-interview-ten-gilt.vercel.app',
+          code: 'https://github.com/Ksapan/AI_MOCK_INTERVIEW'
+        },
+        airo: {
+          title: 'AIRO Auto Parts Search',
+          type: 'AI WEB APP · VERCEL',
+          year: '2025',
+          bg: '/images/projects/adaerospace-thumb.webp',
+          brief: 'AI-powered automotive parts search and information retrieval application using GPT-based workflows.',
+          points: ['Connected OpenAI responses with structured backend API data.', 'Deployed frontend on Vercel.'],
+          stack: ['React', 'JavaScript', 'OpenAI API', 'REST APIs', 'Vercel'],
+          live: 'https://airo-frontend.vercel.app',
+          code: 'https://github.com/Ksapan/airo-frontend'
+        },
+        gujrat: {
+          title: 'Gujrat Frontend',
+          type: 'WEB APP · VERCEL',
+          year: '2025',
+          bg: '/images/projects/qbl-thumb.webp',
+          brief: 'Responsive full-stack web application frontend deployed on Vercel.',
+          points: ['Modern UI connected to backend server APIs.'],
+          stack: ['React', 'JavaScript', 'Vercel'],
+          live: 'https://gujrat-frontend-sigma.vercel.app',
+          code: 'https://github.com/Ksapan/Gujrat_Frontend'
+        },
+        nova: {
+          title: 'Nova — Awwwards-Style Website',
+          type: 'UI SYSTEM · VERCEL',
+          year: '2025',
+          bg: '/images/TaskFlow-960.webp',
+          brief: 'An Awwwards-style animated website built with React.js, GSAP, and Tailwind CSS.',
+          points: ['Scroll-triggered animations powered by GSAP.', 'Responsive layout styled with Tailwind CSS and deployed on Vercel.'],
+          stack: ['React', 'GSAP', 'Tailwind CSS', 'Vite', 'Vercel'],
+          live: 'https://nova-sapan.vercel.app/',
+          code: 'https://github.com/Ksapan/Nova-sapan'
+        },
+        skiperui: {
+          title: 'skiper/ui',
+          type: 'UI LIBRARY · VERCEL',
+          year: '2025',
+          bg: '/images/projects/skiper-ui.jpg',
+          brief: 'Modern copy-paste UI component library featuring animated card carousels and sleek web components.',
+          points: ['Built for fast integration into modern websites with copy-and-paste components.', 'Includes interactive Card Carousel and responsive documentation UI.'],
+          stack: ['React', 'Next.js', 'Tailwind CSS', 'GSAP', 'Vercel'],
+          live: 'https://sk-iperui-2-6p4jmxpnx-sapans-projects-1fd4a6d7.vercel.app/',
+          code: 'https://github.com/Ksapan'
+        },
+        book3d: {
+          title: '3D Book',
+          type: '3D ANIMATION · VERCEL',
+          year: '2025',
+          bg: '/images/projects/3d-book.jpg',
+          brief: 'Interactive 3D animated book slider experience built with React Three Fiber and Three.js, deployed on Vercel.',
+          points: ['Smooth 3D page-turn animations with cover, inner pages, and back cover navigation.', 'Built with React, Three.js, Tailwind CSS, and Vite.'],
+          stack: ['React', 'Three.js', 'Vite', 'Tailwind CSS', 'Vercel'],
+          live: 'https://3-d-book-zxto.vercel.app/',
+          code: 'https://github.com/Ksapan/3D-Book'
+        },
+        newsmonkey: {
+          title: 'NewsMonkey App',
+          type: 'REACT APP · VERCEL',
+          year: '2024',
+          bg: '/images/Domek-960.webp',
+          brief: 'Dynamic React news aggregator fetching categorized headlines from a REST API.',
+          points: ['Category filtering, pagination, and responsive news cards.'],
+          stack: ['React', 'REST API', 'JavaScript', 'Vercel'],
+          live: 'https://news-monkey-app-lyart.vercel.app',
+          code: 'https://github.com/Ksapan/NewsMonkey-App'
+        },
+        'mern-ecom': {
+          title: 'MERN E-Commerce',
+          type: 'FULL-STACK · GITHUB',
+          year: '2024',
+          bg: '/images/KAAS-960.webp',
+          brief: 'Full-stack e-commerce platform with authentication and payment integration.',
+          points: ['Product catalog, cart, user auth, and payment flow.'],
+          stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JWT'],
+          code: 'https://github.com/Ksapan/Mern_E_Commerce'
+        }
+      };
+
+      var qsId = new URLSearchParams(window.location.search).get('id');
+      var hashId = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      var storedId = '';
+      try { storedId = sessionStorage.getItem('selectedProjectId') || ''; } catch (e) {}
+      var id = (qsId && DATA[qsId]) ? qsId : (hashId && DATA[hashId]) ? hashId : (storedId && DATA[storedId]) ? storedId : 'aoh';
+      var p = DATA[id] || DATA.aoh;
+      document.title = p.title + ' — Sapan Kumar';
+      document.getElementById('pdHeroBg').style.backgroundImage = 'url(' + p.bg + ')';
+      document.getElementById('pdType').textContent = p.type;
+      document.getElementById('pdYear').textContent = p.year;
+      document.getElementById('pdTitle').textContent = p.title;
+      document.getElementById('pdBrief').textContent = p.brief;
+      document.getElementById('pdPoints').innerHTML = p.points.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      document.getElementById('pdStack').innerHTML = p.stack.map(function (s) { return '<span class="sk-tag">' + s + '</span>'; }).join('');
+
+      var ctas = '';
+      if (p.live) ctas += '<a class="btn btn--primary" href="' + p.live + '" target="_blank" rel="noopener noreferrer">View Demo <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a>';
+      if (p.code) ctas += '<a class="btn btn--secondary" href="' + p.code + '" target="_blank" rel="noopener noreferrer">View Code <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></span></a>';
+      ctas += '<a class="btn btn--secondary" href="/#contact">Start a similar project <span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+      document.getElementById('pdCtas').innerHTML = ctas;
+    })();
+  </script>
+</body>
+
+</html>

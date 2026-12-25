@@ -37,3 +37,5 @@ script/projects-data.pl.js
 /project-detail.html
 /projects.html
 /sitemap.xml
+.env
+.env.*
